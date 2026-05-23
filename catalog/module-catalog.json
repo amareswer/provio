@@ -1,0 +1,29 @@
+{
+  "_comment": "Map resource kind to OpenTofu/Terraform module source URL. Point to any public or private module.",
+  
+  "azure": {
+    "resource_group":          "git::https://github.com/your-org/terraform-modules.git//azure/resource-group",
+    "storage_account":         "git::https://github.com/your-org/terraform-modules.git//azure/storage-account",
+    "key_vault":               "git::https://github.com/your-org/terraform-modules.git//azure/key-vault",
+    "virtual_network":         "git::https://github.com/your-org/terraform-modules.git//azure/virtual-network",
+    "subnet":                  "git::https://github.com/your-org/terraform-modules.git//azure/subnet",
+    "storage_container":       "git::https://github.com/your-org/terraform-modules.git//azure/storage-container",
+    "keyvault_permissions":    "git::https://github.com/your-org/terraform-modules.git//azure/keyvault-permissions",
+    "storage_permissions":     "git::https://github.com/your-org/terraform-modules.git//azure/storage-permissions"
+  },
+
+  "aws": {
+    "s3_bucket":               "git::https://github.com/your-org/terraform-modules.git//aws/s3-bucket",
+    "vpc":                     "git::https://github.com/your-org/terraform-modules.git//aws/vpc",
+    "ec2_instance":            "git::https://github.com/your-org/terraform-modules.git//aws/ec2-instance",
+    "rds":                     "git::https://github.com/your-org/terraform-modules.git//aws/rds",
+    "iam_role":                "git::https://github.com/your-org/terraform-modules.git//aws/iam-role"
+  },
+
+  "gcp": {
+    "storage_bucket":          "git::https://github.com/your-org/terraform-modules.git//gcp/storage-bucket",
+    "vpc_network":             "git::https://github.com/your-org/terraform-modules.git//gcp/vpc-network",
+    "compute_instance":        "git::https://github.com/your-org/terraform-modules.git//gcp/compute-instance",
+    "cloud_sql":               "git::https://github.com/your-org/terraform-modules.git//gcp/cloud-sql"
+  }
+}

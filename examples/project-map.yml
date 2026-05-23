@@ -1,0 +1,105 @@
+# project-map.yml
+# ─────────────────────────────────────────────────────────────
+# Maps each project + cloud + environment to its cloud account details.
+# Place this file in your tower repo under ops/project-map.yml
+#
+# Structure:
+#   <project-name>:
+#     <cloud>:                 azure | aws | gcp
+#       <env>:                 dev | qa | uat | preprod | prod | sandbox | poc
+#         location:            Region / location
+#         cost_center:         Cost center code
+#         business_unit:       Business unit name
+#         tags:                Additional tags applied to all resources
+#
+#         Azure specific:
+#           subscription:          Azure subscription name or ID
+#           resource_group_name:   Target resource group
+#
+#         AWS specific:
+#           account_id:            AWS account ID
+#
+#         GCP specific:
+#           project_id:            GCP project ID
+# ─────────────────────────────────────────────────────────────
+
+payments:
+  azure:
+    dev:
+      subscription: my-azure-subscription-dev
+      resource_group_name: rg-payments-dev
+      location: canadacentral
+      cost_center: "1234"
+      business_unit: "Platform Engineering"
+      tags:
+        ProjectCode: "PAY-001"
+        Owner: "payments-team"
+
+    prod:
+      subscription: my-azure-subscription-prod
+      resource_group_name: rg-payments-prod
+      location: canadacentral
+      cost_center: "1234"
+      business_unit: "Platform Engineering"
+      tags:
+        ProjectCode: "PAY-001"
+        Owner: "payments-team"
+
+  aws:
+    dev:
+      account_id: "123456789012"
+      location: us-east-1
+      cost_center: "1234"
+      business_unit: "Platform Engineering"
+      tags:
+        ProjectCode: "PAY-001"
+        Owner: "payments-team"
+
+    prod:
+      account_id: "987654321098"
+      location: us-east-1
+      cost_center: "1234"
+      business_unit: "Platform Engineering"
+      tags:
+        ProjectCode: "PAY-001"
+        Owner: "payments-team"
+
+data-platform:
+  aws:
+    dev:
+      account_id: "123456789012"
+      location: us-east-1
+      cost_center: "5678"
+      business_unit: "Data Engineering"
+      tags:
+        ProjectCode: "DATA-001"
+        Owner: "data-team"
+
+    prod:
+      account_id: "987654321098"
+      location: us-east-1
+      cost_center: "5678"
+      business_unit: "Data Engineering"
+      tags:
+        ProjectCode: "DATA-001"
+        Owner: "data-team"
+
+analytics:
+  gcp:
+    dev:
+      project_id: my-gcp-project-dev
+      location: us-central1
+      cost_center: "9012"
+      business_unit: "Analytics Engineering"
+      tags:
+        ProjectCode: "ANA-001"
+        Owner: "analytics-team"
+
+    prod:
+      project_id: my-gcp-project-prod
+      location: us-central1
+      cost_center: "9012"
+      business_unit: "Analytics Engineering"
+      tags:
+        ProjectCode: "ANA-001"
+        Owner: "analytics-team"

@@ -1,0 +1,88 @@
+# network-map.yml
+# ─────────────────────────────────────────────────────────────
+# Maps each project + cloud + location + environment to network details.
+# Place this file in your tower repo under ops/network-map.yml
+#
+# Structure:
+#   <project-name>:
+#     <cloud>:                 azure | aws | gcp
+#       <location>:            Region / location
+#         <env>:               dev | qa | uat | preprod | prod | sandbox | poc
+#           default:           Default network settings for all resource kinds
+#           <kind>:            Optional — override default for a specific kind
+#
+# Resolver lookup path:
+#   network_map[project][cloud][location][env][kind or default]
+#
+# Azure fields:
+#   subnet_name, vnet_name, vnet_resource_group
+#
+# AWS fields:
+#   vpc_id, subnet_id, security_group_ids
+#
+# GCP fields:
+#   network, subnetwork, subnetwork_project
+# ─────────────────────────────────────────────────────────────
+
+payments:
+  azure:
+    canadacentral:
+      dev:
+        default:
+          subnet_name: snet-dev-private
+          vnet_name: vnet-dev-canadacentral
+          vnet_resource_group: rg-networking-dev
+        key_vault:
+          subnet_name: snet-dev-keyvault
+          vnet_name: vnet-dev-canadacentral
+          vnet_resource_group: rg-networking-dev
+      prod:
+        default:
+          subnet_name: snet-prod-private
+          vnet_name: vnet-prod-canadacentral
+          vnet_resource_group: rg-networking-prod
+
+  aws:
+    us-east-1:
+      dev:
+        default:
+          vpc_id: vpc-0abc12345dev
+          subnet_id: subnet-0abc12345dev
+          security_group_ids:
+            - sg-0abc12345dev
+      prod:
+        default:
+          vpc_id: vpc-0abc12345prod
+          subnet_id: subnet-0abc12345prod
+          security_group_ids:
+            - sg-0abc12345prod
+
+data-platform:
+  aws:
+    us-east-1:
+      dev:
+        default:
+          vpc_id: vpc-0def12345dev
+          subnet_id: subnet-0def12345dev
+          security_group_ids:
+            - sg-0def12345dev
+      prod:
+        default:
+          vpc_id: vpc-0def12345prod
+          subnet_id: subnet-0def12345prod
+          security_group_ids:
+            - sg-0def12345prod
+
+analytics:
+  gcp:
+    us-central1:
+      dev:
+        default:
+          network: projects/my-gcp-project-dev/global/networks/vpc-dev
+          subnetwork: projects/my-gcp-project-dev/regions/us-central1/subnetworks/snet-dev
+          subnetwork_project: my-gcp-project-dev
+      prod:
+        default:
+          network: projects/my-gcp-project-prod/global/networks/vpc-prod
+          subnetwork: projects/my-gcp-project-prod/regions/us-central1/subnetworks/snet-prod
+          subnetwork_project: my-gcp-project-prod

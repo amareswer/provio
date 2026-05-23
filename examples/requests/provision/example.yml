@@ -1,0 +1,33 @@
+# example.yml
+# ─────────────────────────────────────────────────────────────
+# Example resource request for Provio.
+# Place your request files under:
+#   requests/provision/<project>/<env>/<resource-name>.yml
+#
+# Required fields:
+#   project:    Must match a project in ops/project-map.yml
+#   env:        dev | qa | preprod | prod
+#   cloud:      azure | aws | gcp
+#   kind:       Resource type — must exist in catalog/module-catalog.json
+#   instance:   Short identifier — used in resource naming (01, 02, etc.)
+#
+# Optional fields:
+#   inputs:     Resource-specific inputs passed to the OpenTofu module
+#   metadata:   Ticket, owner, notes — for audit and tracking only
+# ─────────────────────────────────────────────────────────────
+
+project: payments
+env: dev
+cloud: azure
+kind: key_vault
+instance: 01
+
+inputs:
+  sku: standard
+  soft_delete_retention_days: 7
+  purge_protection_enabled: false
+
+metadata:
+  ticket: "PLAT-1234"
+  owner: "john.doe@company.com"
+  reason: "Key vault for payments service secrets"
